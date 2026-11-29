@@ -31,10 +31,10 @@ PAGES = {
     "index": {
         "fr": ("", "neoSlice | Logiciel d'impression 3D avec IA, gratuit",
                "neoSlice analyse votre pièce, choisit les bons réglages et exporte un fichier prêt à "
-               "imprimer pour 9 slicers et 600+ imprimantes. Gratuit, Windows et Mac."),
+               "imprimer pour 10 slicers et 600+ imprimantes. Gratuit, Windows et Mac."),
         "en": ("", "neoSlice | AI 3D printing software, free for Windows & Mac",
                "neoSlice analyzes your part, picks the right settings and exports a print-ready "
-               "file for 9 slicers and 600+ printers. Free on Windows and Mac."),
+               "file for 10 slicers and 600+ printers. Free on Windows and Mac."),
         "css": "index.css",
     },
     "neoslice-pro": {
