@@ -12,7 +12,7 @@ from pathlib import Path
 
 S = Path(__file__).resolve().parent
 H = S / "home"
-OUT = S / "captures"
+OUT = S / ("captures" if os.environ.get("NS_LANG", "fr") == "fr" else "captures_" + os.environ["NS_LANG"])
 OUT.mkdir(exist_ok=True)
 os.environ["USERPROFILE"] = str(H)
 os.environ["HOME"] = str(H)

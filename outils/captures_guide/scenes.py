@@ -254,7 +254,7 @@ def neogen():
     C.capture(mw(), "15_neogen_accueil")
     pan = mw()._neogen_panel
     try:
-        pan._input.setText("porte-clé")
+        pan._input.setText("porte-clé" if __import__("os").environ.get("NS_LANG", "fr") == "fr" else "keychain")
         pan._lancer_recherche()
         C.attendre(3)
         C.capture(mw(), "15_neogen_recherche")
@@ -278,6 +278,8 @@ def oen():
     for w in nv:
         C.capture(w, "16_oen")
         try:
+            if __import__("os").environ.get("NS_LANG", "fr") != "fr":
+                raise RuntimeError("pas de question en anglais")
             w._input.setText("Mon PETG fait des fils entre les pièces, que faire ?")
             w._on_send()
             fini = C.attendre_que(lambda: w._worker is not None and not w._worker.isRunning(), 240)
@@ -385,7 +387,7 @@ def neogen2():
     m._open_neogen()
     C.attendre(3)
     pan = m._neogen_panel
-    pan._input.setText("porte-clé")
+    pan._input.setText("porte-clé" if __import__("os").environ.get("NS_LANG", "fr") == "fr" else "keychain")
     pan._lancer_recherche()
     C.attendre(3)
     pan._tabs.setCurrentIndex(1)
