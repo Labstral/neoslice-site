@@ -98,4 +98,53 @@
   if (menu) menu.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { menu.removeAttribute("open"); });
   });
+
+  // Guide : surligne dans le sommaire la partie en cours de lecture.
+  var sommaire = document.querySelector(".sommaire");
+  if (sommaire && "IntersectionObserver" in window) {
+    var liens = {};
+    sommaire.querySelectorAll("a[href^='#']").forEach(function (a) { liens[a.getAttribute("href").slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting || !liens[e.target.id]) return;
+        Object.keys(liens).forEach(function (k) { liens[k].classList.remove("actif"); });
+        liens[e.target.id].classList.add("actif");
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    document.querySelectorAll(".guide-texte section[id]").forEach(function (s) { obs.observe(s); });
+  }
+
+  // Guide : un clic sur une image l'agrandit au milieu de l'écran ; un clic
+  // dans le vide (ou la touche Échap) la referme.
+  var images = document.querySelectorAll(".guide-texte figure img");
+  if (images.length) {
+    var loupe = null;
+    var fermer = function () {
+      if (!loupe) return;
+      var l = loupe; loupe = null;
+      l.classList.remove("ouverte");
+      setTimeout(function () { l.remove(); }, 180);
+      document.body.style.overflow = "";
+    };
+    images.forEach(function (img) {
+      img.addEventListener("click", function () {
+        loupe = document.createElement("div");
+        loupe.className = "loupe";
+        if (img.naturalHeight > img.naturalWidth * 1.6) loupe.classList.add("haute");
+        loupe.setAttribute("role", "dialog");
+        loupe.setAttribute("aria-label", img.alt || "");
+        var grande = document.createElement("img");
+        grande.src = img.currentSrc || img.src;
+        grande.alt = img.alt || "";
+        loupe.appendChild(grande);
+        var legende = img.closest("figure").querySelector("figcaption");
+        if (legende) { var p = document.createElement("p"); p.textContent = legende.textContent; loupe.appendChild(p); }
+        loupe.addEventListener("click", function (e) { if (e.target !== grande) fermer(); });
+        document.body.appendChild(loupe);
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(function () { loupe.classList.add("ouverte"); });
+      });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+  }
 })();

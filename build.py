@@ -46,6 +46,15 @@ PAGES = {
                "and workshop management. €79.99 excl. VAT, one-time payment, for life."),
         "css": "neoslice-pro.css",
     },
+    "guide": {
+        "fr": ("guide", "Guide complet de neoSlice | Mode d'emploi illustré",
+               "Le mode d'emploi complet de neoSlice, étape par étape et en images : configuration, "
+               "analyse, réglages, export, neoGen, neoForge, Oen, diagnostic IA et Espace Pro."),
+        "en": ("guide", "The complete neoSlice guide | Illustrated user manual",
+               "The complete neoSlice user manual, step by step with screenshots: setup, analysis, "
+               "settings, export, neoGen, neoForge, Oen, AI diagnosis and Pro workspace."),
+        "css": "guide.css",
+    },
     "about": {
         "fr": ("about", "À propos | neoSlice, logiciel d'impression 3D",
                "Pourquoi et comment neoSlice est né : un logiciel d'impression 3D conçu en Suisse "
@@ -89,7 +98,7 @@ PAGES = {
 
 TEXTES = {
     "fr": {
-        "nav": [("index", "Accueil"), ("neoslice-pro", "neoSlice Pro"), ("about", "À propos"),
+        "nav": [("index", "Accueil"), ("neoslice-pro", "neoSlice Pro"), ("guide", "Guide"), ("about", "À propos"),
                 ("retour", "Retour utilisateur"), ("faq", "FAQ")],
         "legal": [("partenariats", "Partenariats"),
                   ("mentions-legales", "Mentions légales"),
@@ -102,7 +111,7 @@ TEXTES = {
         "dl": "Télécharger",
     },
     "en": {
-        "nav": [("index", "Home"), ("neoslice-pro", "neoSlice Pro"), ("about", "About"),
+        "nav": [("index", "Home"), ("neoslice-pro", "neoSlice Pro"), ("guide", "Guide"), ("about", "About"),
                 ("retour", "Feedback"), ("faq", "FAQ")],
         "legal": [("partenariats", "Partners"),
                   ("mentions-legales", "Legal notice"),

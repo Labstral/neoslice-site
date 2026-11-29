@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr" data-base="" data-page="guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide complet de neoSlice | Mode d&#x27;emploi illustré</title>
+<meta name="description" content="Le mode d&#x27;emploi complet de neoSlice, étape par étape et en images : configuration, analyse, réglages, export, neoGen, neoForge, Oen, diagnostic IA et Espace Pro.">
+<link rel="canonical" href="https://neoslice-ai.com/guide/">
+<link rel="alternate" hreflang="fr" href="https://neoslice-ai.com/guide/">
+<link rel="alternate" hreflang="en" href="https://neoslice-ai.com/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://neoslice-ai.com/guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide complet de neoSlice | Mode d&#x27;emploi illustré">
+<meta property="og:description" content="Le mode d&#x27;emploi complet de neoSlice, étape par étape et en images : configuration, analyse, réglages, export, neoGen, neoForge, Oen, diagnostic IA et Espace Pro.">
+<meta property="og:image" content="https://neoslice-ai.com/assets/img/hero-neoslice.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/assets/img/favicon-light.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/guide.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">neoSlice</a>
+    <div class="right">
+    <nav class="nav" aria-label="Navigation"><a href="/">Accueil</a><a href="/neoslice-pro/">neoSlice Pro</a><a href="/guide/" aria-current="page">Guide</a><a href="/about/">À propos</a><a href="/retour/">Retour utilisateur</a><a href="/faq/">FAQ</a><span class="lang" role="group" aria-label="Langue"><a href="/guide/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">FR</a><a href="/en/guide/" hreflang="en" lang="en" data-set-lang="en">EN</a></span></nav>
+    <a class="hdr-dl" href="/#telecharger">Télécharger</a>
+    <details class="menu"><summary aria-label="Menu"><span></span></summary>
+      <div class="sheet"><a href="/">Accueil</a><a href="/neoslice-pro/">neoSlice Pro</a><a href="/guide/" aria-current="page">Guide</a><a href="/about/">À propos</a><a href="/retour/">Retour utilisateur</a><a href="/faq/">FAQ</a><span class="lang" role="group" aria-label="Langue"><a href="/guide/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">FR</a><a href="/en/guide/" hreflang="en" lang="en" data-set-lang="en">EN</a></span></div></details>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+<article class="guide">
+  <header class="guide-tete">
+    <p class="eyebrow">Guide d'utilisation</p>
+    <h1>Le guide complet de neoSlice</h1>
+    <p class="lead">Tout ce qu'il faut savoir pour préparer une impression 3D réussie avec neoSlice, du premier lancement à la gestion de votre atelier. Chaque étape est illustrée par une capture du logiciel.</p>
+    <p class="updated">Écrit pour neoSlice 2.5.8, novembre 2026.</p>
+  </header>
+
+  <div class="guide-corps">
+  <nav class="sommaire" aria-label="Sommaire du guide">
+    <details open>
+      <summary>Sommaire</summary>
+      <ol>
+        <li><a href="#bienvenue">Bienvenue dans neoSlice</a></li>
+        <li><a href="#installer">Installer neoSlice</a></li>
+        <li><a href="#ecran">L'écran en un coup d'œil</a></li>
+        <li><a href="#configuration">Étape 1 : la configuration</a></li>
+        <li><a href="#importer">Étape 2 : importer une pièce</a></li>
+        <li><a href="#analyse">Lire l'analyse de la pièce</a></li>
+        <li><a href="#instruction">Étape 3 : l'Instruction Mission</a></li>
+        <li><a href="#reglages-generes">Lire les réglages générés</a></li>
+        <li><a href="#comparer">Comparer trois réglages</a></li>
+        <li><a href="#exporter">Exporter vers votre slicer</a></li>
+        <li><a href="#serie">Série et toutes mes machines</a></li>
+        <li><a href="#plusieurs-pieces">Projets à plusieurs pièces</a></li>
+        <li><a href="#orientation">L'assistant d'orientation</a></li>
+        <li><a href="#neogen">neoGen, le générateur d'objets</a></li>
+        <li><a href="#neoforge">neoForge, le modeleur 3D</a></li>
+        <li><a href="#oen">Oen, l'assistant IA local</a></li>
+        <li><a href="#diagnostic">Le diagnostic IA</a></li>
+        <li><a href="#multicouleur">Couleurs et stock à l'export</a></li>
+        <li><a href="#espace-pro">L'Espace Pro</a></li>
+        <li><a href="#parametres">Les paramètres</a></li>
+        <li><a href="#pro">Activer neoSlice Pro</a></li>
+        <li><a href="#problemes">Problèmes fréquents</a></li>
+        <li><a href="#aide">Besoin d'aide ?</a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <div class="guide-texte">
+
+  <section id="bienvenue">
+    <h2><span class="num">1</span>Bienvenue dans neoSlice</h2>
+    <p>neoSlice prépare vos impressions 3D à votre place. Vous lui donnez une pièce (un fichier STL, OBJ ou 3MF) et vous lui dites ce que vous attendez d'elle : belle, solide, rapide. neoSlice analyse sa forme, choisit les bons réglages pour votre imprimante et votre filament, puis crée un fichier prêt à ouvrir dans votre logiciel de découpe habituel.</p>
+    <p>neoSlice ne remplace pas votre slicer : il le prépare. Vous gardez Bambu Studio, OrcaSlicer, PrusaSlicer ou celui que vous utilisez déjà, et vous n'avez plus à régler des dizaines de paramètres à la main.</p>
+
+    <h3>Gratuit ou Pro</h3>
+    <p>neoSlice est gratuit, sans limite de durée, pour analyser, régler et exporter vos pièces. neoSlice Pro, en paiement unique, ajoute les outils de création et de gestion d'atelier.</p>
+    <div class="tableau">
+    <table>
+      <thead><tr><th>Fonction</th><th>Gratuit</th><th>Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Analyse de la pièce (surplombs, stabilité, fragilité)</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>Instruction Mission et réglages automatiques</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>Comparer trois réglages</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>Export vers 10 logiciels de découpe, série, toutes mes machines</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>Assistant d'orientation</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>neoGen, le générateur d'objets</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>neoForge, le modeleur 3D</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>Oen, l'assistant IA local</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>Diagnostic IA d'une impression ratée</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>Couleurs et décompte du stock à l'export</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>Espace Pro : bobines, devis, commandes, factures, clients</td><td>Non</td><td>Oui</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Configuration requise</h3>
+    <ul>
+      <li><strong>Windows</strong> 10 ou 11, 64 bits.</li>
+      <li><strong>Mac</strong> à puce Apple M2 ou plus récente, avec macOS 12 ou plus récent. Les Mac M1 et les Mac à processeur Intel ne sont pas pris en charge.</li>
+      <li>Pour Oen et neoGen, qui tournent entièrement sur votre ordinateur : au moins 8 Go de mémoire (16 Go conseillés pour neoGen) et une quinzaine de Go libres sur le disque pour les deux modules. Une carte graphique NVIDIA de 6 Go ou plus rend Oen nettement plus rapide.</li>
+    </ul>
+  </section>
+
+  <section id="installer">
+    <h2><span class="num">2</span>Installer neoSlice</h2>
+    <h3>Sur Windows</h3>
+    <ol>
+      <li>Téléchargez l'installateur sur la <a href="/#telecharger">page d'accueil</a>.</li>
+      <li>Lancez le fichier téléchargé. Aucun droit d'administrateur n'est nécessaire.</li>
+      <li>Un raccourci neoSlice est créé sur votre bureau.</li>
+    </ol>
+    <p class="note">Si Windows affiche une fenêtre bleue « Windows a protégé votre ordinateur », cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Ce message apparaît pour les logiciels récents que Windows ne connaît pas encore.</p>
+
+    <h3>Sur Mac</h3>
+    <ol>
+      <li>Téléchargez le fichier pour Mac sur la <a href="/#telecharger">page d'accueil</a>.</li>
+      <li>Décompressez-le et glissez <strong>neoSlice.app</strong> dans le dossier Applications.</li>
+      <li>Lancez neoSlice.</li>
+    </ol>
+    <p>Si macOS refuse de l'ouvrir (message « développeur non vérifié » ou application « endommagée »), le fichier est intact : macOS bloque par précaution les applications téléchargées. Ouvrez l'application <strong>Terminal</strong> (dans Applications, puis Utilitaires), collez la ligne suivante, validez avec Entrée, puis relancez neoSlice :</p>
+    <pre><code>xattr -cr /Applications/neoSlice.app</code></pre>
+    <p>Cette commande n'est à faire qu'une fois. Quand macOS propose le bouton <strong>Ouvrir quand même</strong> dans Réglages Système, Confidentialité et sécurité, vous pouvez l'utiliser à la place.</p>
+
+    <h3>Le premier lancement</h3>
+    <p>Au premier lancement, une fenêtre de bienvenue s'affiche, puis un tutoriel interactif vous fait faire le tour de l'écran en treize étapes. Chaque étape met en lumière la zone concernée. Vous pouvez le passer avec la touche Échap et le relancer à tout moment avec le bouton <strong>?</strong> en haut à droite.</p>
+    <div class="duo">
+      <figure><img src="/assets/img/guide/bienvenue.webp" alt="La fenêtre de bienvenue de neoSlice" width="480" height="518" loading="lazy"><figcaption>La fenêtre de bienvenue.</figcaption></figure>
+      <figure><img src="/assets/img/guide/tutoriel.webp" alt="Le tutoriel interactif met en lumière la colonne de configuration" width="770" height="508" loading="lazy"><figcaption>Le tutoriel interactif, ici à l'étape de la configuration.</figcaption></figure>
+    </div>
+
+    <h3>Les mises à jour</h3>
+    <p>neoSlice vérifie tout seul s'il existe une nouvelle version au démarrage et vous propose de l'installer. Vous pouvez aussi vérifier vous-même dans les <a href="#parametres">paramètres</a>, section Mises à jour. La bibliothèque d'objets de neoGen et les connaissances d'Oen se mettent à jour sans réinstaller le logiciel : une fenêtre vous prévient quand une nouveauté est disponible.</p>
+  </section>
+
+  <section id="ecran">
+    <h2><span class="num">3</span>L'écran en un coup d'œil</h2>
+    <figure class="large"><img src="/assets/img/guide/ecran-numerote.webp" alt="La fenêtre principale de neoSlice avec ses zones numérotées de 1 à 7" width="1200" height="750" loading="lazy"><figcaption>La fenêtre principale, une fois une pièce chargée et réglée.</figcaption></figure>
+    <ol class="reperes">
+      <li><strong>La barre du haut.</strong> Le bouton <strong>Nouvelle pièce</strong> pour repartir de zéro, puis les outils Pro : <strong>neoGen</strong>, <strong>neoForge</strong>, <strong>Diagnostic IA</strong> et <strong>Espace Pro</strong>. Sans licence Pro, un seul bouton <strong>neoSlice Pro</strong> les remplace. Tout à droite : la roue crantée des paramètres, l'enveloppe pour envoyer un retour, le <strong>?</strong> du tutoriel et la tasse pour soutenir le projet.</li>
+      <li><strong>La colonne de gauche</strong> : votre déroulé de travail en trois étapes numérotées, configuration, import et Instruction Mission.</li>
+      <li><strong>Le panneau d'analyse</strong> : les jauges, les conseils, la note d'orientation et les dimensions de la pièce.</li>
+      <li><strong>La vue 3D</strong> : votre pièce posée sur le plateau de votre imprimante.</li>
+      <li><strong>La colonne de droite</strong> : les réglages générés. Elle accueille aussi neoGen et l'assistant d'orientation quand vous les ouvrez.</li>
+      <li><strong>La barre du bas</strong> : les messages de neoSlice, le réglage de série et le bouton <strong>Exporter</strong>.</li>
+      <li><strong>La sphère d'Oen</strong>, l'assistant IA (Pro). Un clic ouvre la discussion.</li>
+    </ol>
+  </section>
+
+  <section id="configuration">
+    <h2><span class="num">4</span>Étape 1 : la configuration</h2>
+    <figure class="cote"><img src="/assets/img/guide/etape1-configuration.webp" alt="La colonne de configuration : logiciel de découpe, imprimante, buse, filament et plateau" width="349" height="369" loading="lazy"><figcaption>La configuration, imprimante et filament validés.</figcaption></figure>
+    <p>Tout se passe dans la colonne de gauche, de haut en bas.</p>
+    <ol>
+      <li><strong>Logiciel de découpe</strong> : celui dans lequel vous ouvrirez le fichier. neoSlice en gère dix : Bambu Studio, OrcaSlicer, PrusaSlicer, CrealityPrint, ElegooSlicer, AnycubicSlicer, Snapmaker Orca, UltiMaker Cura, FlashPrint et QIDI Studio.</li>
+      <li><strong>Imprimante cible</strong> : choisissez votre modèle dans le menu, classé par marque. Si votre imprimante n'est pas gérée par le logiciel affiché, neoSlice bascule tout seul sur le bon et vous le signale.</li>
+      <li><strong>Diamètre de buse</strong> : 0,4 mm le plus souvent. Les hauteurs de couche s'adaptent au diamètre choisi.</li>
+      <li>Cliquez sur <strong>Valider</strong>. Le bouton se coche en vert.</li>
+      <li><strong>Buse</strong> (facultatif) : la matière de votre buse. neoSlice vous prévient si le filament choisi est abrasif et risque d'user une buse qui n'y résiste pas. Juste dessous, choisissez <strong>Standard</strong> ou <strong>Haut débit</strong> selon votre buse : les temps estimés en tiennent compte.</li>
+      <li><strong>Filament</strong> : choisissez votre matière, puis <strong>Valider</strong>.</li>
+      <li><strong>Plateau</strong> : le type de plaque installée. neoSlice ajuste les températures et l'adhérence en conséquence, et confirme la compatibilité avec votre imprimante.</li>
+    </ol>
+    <h3>Mes machines</h3>
+    <p>L'<strong>étoile</strong> à côté du menu d'imprimante épingle une machine dans <strong>Mes machines</strong>, en tête de liste. Chaque machine épinglée retient sa buse et son plateau, et la rechoisir rebascule aussi le bon logiciel de découpe. Pratique si vous avez plusieurs imprimantes.</p>
+  </section>
+
+  <section id="importer">
+    <h2><span class="num">5</span>Étape 2 : importer une pièce</h2>
+    <figure class="cote"><img src="/assets/img/guide/etape2-import.webp" alt="La zone d'import avec la miniature du fichier chargé" width="349" height="221" loading="lazy"><figcaption>La zone d'import, avec la miniature de la pièce.</figcaption></figure>
+    <p>Une fois l'imprimante et le filament validés, la zone d'import s'ouvre. Glissez-y votre fichier <strong>STL, OBJ ou 3MF</strong>, ou cliquez dessus pour le chercher sur votre ordinateur. Le lien <strong>Réouvrir</strong> recharge le dernier fichier utilisé.</p>
+    <p>neoSlice répare au passage les petits défauts courants (trous, faces abîmées, unités) et vous dit ce qu'il a corrigé, par exemple « 11 faces dégénérées retirées du fichier ».</p>
+    <ul>
+      <li>Un <strong>projet 3MF</strong> (par exemple téléchargé sur MakerWorld) garde ses pièces, ses plateaux, ses couleurs et ses modificateurs.</li>
+      <li>Un fichier <strong>déjà tranché</strong> (.gcode.3mf) ne peut pas être réglé : neoSlice vous explique comment exporter le modèle depuis votre slicer à la place.</li>
+    </ul>
+  </section>
+
+  <section id="analyse">
+    <h2><span class="num">6</span>Lire l'analyse de la pièce</h2>
+    <p>Dès le chargement, neoSlice analyse la géométrie de la pièce. Le fil d'état en haut montre l'avancement : Système, type du fichier, Analyse, Génération, puis <strong>Prêt</strong>.</p>
+    <figure class="large"><img src="/assets/img/guide/analyse.webp" alt="Le panneau d'analyse : jauges, conseils, orientation et dimensions" width="948" height="356" loading="lazy"><figcaption>Le panneau d'analyse.</figcaption></figure>
+    <ul>
+      <li><strong>Surplombs</strong> : la part de la pièce qui penche dans le vide et aura besoin d'être soutenue.</li>
+      <li><strong>Stabilité</strong> : la tenue de la pièce sur le plateau pendant l'impression. Une pièce haute et fine est moins stable.</li>
+      <li><strong>Vol. support</strong> : la quantité de supports à prévoir.</li>
+      <li><strong>Les conseils</strong> juste en dessous : supports ajoutés, bordure (brim) conseillée, parois trop fines, grande surface plate… Un triangle orange signale un point à surveiller.</li>
+      <li><strong>Orientation</strong> : une note sur 100 de la façon dont la pièce est posée. En Pro, c'est ici qu'on ouvre l'<a href="#orientation">assistant d'orientation</a>.</li>
+      <li><strong>Les dimensions</strong> : largeur (X), profondeur (Y), hauteur (Z), volume et nombre de faces.</li>
+    </ul>
+    <h3>La vue 3D</h3>
+    <figure class="large"><img src="/assets/img/guide/vue-3d.webp" alt="La vue 3D avec la pièce posée sur le plateau" width="920" height="580" loading="lazy"><figcaption>La vue 3D : la pièce sur le plateau de votre imprimante.</figcaption></figure>
+    <p>Maintenez le clic gauche et bougez la souris pour tourner autour de la pièce, utilisez la molette pour zoomer. Les zones en surplomb, qui auront besoin de supports, sont colorées en orange et en rouge. En bas à droite de la vue :</p>
+    <ul>
+      <li><strong>Plateau</strong> affiche ou masque le plateau ;</li>
+      <li><strong>Rotation auto</strong> fait tourner la pièce toute seule ;</li>
+      <li><strong>Fragilité</strong> passe la vue en carte de fragilité : chaque zone se colore selon sa solidité, du vert (solide) au rouge (fragile).</li>
+    </ul>
+    <p class="astuce">Si la vue 3D reste noire ou affiche « Affichage 3D indisponible », la carte graphique de l'ordinateur ne gère pas l'affichage 3D. Mettez à jour son pilote, ou cliquez sur <strong>Activer le mode compatibilité</strong> proposé à cet endroit.</p>
+  </section>
+
+  <section id="instruction">
+    <h2><span class="num">7</span>Étape 3 : l'Instruction Mission</h2>
+    <figure class="cote"><img src="/assets/img/guide/etape3-instruction.webp" alt="L'Instruction Mission avec le groupe Qualité ouvert" width="349" height="593" loading="lazy"><figcaption>L'Instruction Mission, groupe Qualité ouvert.</figcaption></figure>
+    <p>C'est ici que vous dites à neoSlice ce que vous attendez de la pièce. Pas de texte à écrire : vous choisissez dans des groupes qui se déplient d'un clic. Dans chaque groupe, une seule option à la fois ; un nouveau clic sur l'option la désélectionne.</p>
+    <p>À l'ouverture, neoSlice a déjà <strong>présélectionné des réglages selon l'analyse</strong> de la pièce. Vous pouvez les garder tels quels ou les modifier.</p>
+    <dl class="groupes">
+      <dt>Qualité</dt><dd>Brouillon (0,28 mm, prototype), Standard (0,20 mm, équilibre), Fine (0,12 mm, belle finition) ou Ultra Fine (0,08 mm, finition maximale, lent). Hauteurs données pour une buse de 0,4 mm.</dd>
+      <dt>Résistance</dt><dd>Légère (économie de matière), Standard, Renforcée (parois et remplissage augmentés) ou Ultra Solide.</dd>
+      <dt>Vitesse</dt><dd>Standard, Rapide ou Ultra Rapide.</dd>
+      <dt>Supports</dt><dd>Auto (neoSlice décide selon la forme), Classique, Arborescent ou Sans support.</dd>
+      <dt>Adhérence</dt><dd>Aucune, Brim 5 mm ou Brim 10 mm, pour les pièces qui risquent de se décoller.</dd>
+      <dt>Usage</dt><dd>Intérieur standard, Finition visible, Assemblage précis, ou Lettre d'enseigne (lettre creuse, sans remplissage ni dessus, parois soignées).</dd>
+      <dt>Mode</dt><dd>Standard, Silencieux (vitesses réduites pour moins de bruit) ou Multicolore (AMS ou MMU), qui active la tour de purge et le nettoyage de la buse entre deux couleurs.</dd>
+      <dt>Exposition</dt><dd>Les conditions dans lesquelles la pièce vivra : températures, extérieur, soleil direct, eau, produits chimiques. neoSlice vous prévient si votre filament ne tiendra pas et propose des matières adaptées.</dd>
+    </dl>
+    <p>Si deux choix se contredisent (par exemple Ultra Fine et Ultra Rapide), neoSlice vous le signale et le bouton devient <strong>Résolvez les conflits</strong> tant que ce n'est pas réglé.</p>
+    <p>Le bouton <strong>Sauvegarder</strong> enregistre vos choix comme préréglage, à retrouver dans <strong>Mes présets</strong> en haut de la liste. Quand tout vous convient, cliquez sur <strong>Générer configuration</strong>.</p>
+    <p class="astuce">Pour une pièce belle et robuste : Qualité Fine, Résistance Renforcée, et Usage Finition visible si elle se voit.</p>
+  </section>
+
+  <section id="reglages-generes">
+    <h2><span class="num">8</span>Lire les réglages générés</h2>
+    <figure class="cote"><img src="/assets/img/guide/parametres.webp" alt="La colonne de droite avec le résumé et le détail des réglages" width="341" height="1233" loading="lazy"><figcaption>Les réglages générés.</figcaption></figure>
+    <p>La colonne de droite affiche le résultat. En haut, l'encadré <strong>En résumé</strong> donne l'essentiel : temps estimé, filament estimé, qualité, solidité et remplissage, adhérence au plateau, supports et températures.</p>
+    <p>En dessous, le détail est rangé en sections repliables : profil de mission, couches, structure, remplissage, vitesses, finition. Vous n'avez rien à régler ici : neoSlice a traduit vos choix en paramètres. Si un résultat ne vous convient pas, changez vos choix dans l'Instruction Mission et générez à nouveau.</p>
+    <p>Le temps et le poids sont calculés en découpant réellement la pièce couche par couche : ils tombent en général à quelques pour cent de ce qu'annoncera votre slicer.</p>
+  </section>
+
+  <section id="comparer">
+    <h2><span class="num">9</span>Comparer trois réglages</h2>
+    <figure class="cote"><img src="/assets/img/guide/comparateur.webp" alt="La fenêtre Comparer trois réglages : plus soigné, vos réglages, plus rapide" width="460" height="360" loading="lazy"><figcaption>Trois versions de la même pièce, côte à côte.</figcaption></figure>
+    <p>Une fois la configuration générée, le bouton <strong>Comparer trois réglages</strong> apparaît dans la colonne de droite. Il met côte à côte une version <strong>plus soignée</strong>, <strong>vos réglages</strong> et une version <strong>plus rapide</strong>, avec pour chacune le temps d'impression, le poids de filament et ce qui change vraiment.</p>
+    <p>Cliquez sur <strong>Adopter</strong> sous la version qui vous convient pour la reprendre. Cette fonction est gratuite.</p>
+  </section>
+
+  <section id="exporter">
+    <h2><span class="num">10</span>Exporter vers votre slicer</h2>
+    <figure class="moyen etroit"><img src="/assets/img/guide/barre-export.webp" alt="La barre du bas avec le réglage de série et le bouton Exporter" width="528" height="68" loading="lazy"><figcaption>En bas à droite : la série et le bouton d'export.</figcaption></figure>
+    <p>Le bouton <strong>Exporter .3MF</strong>, en bas à droite, indique le logiciel de destination. Un clic propose d'enregistrer le fichier dans votre dossier d'export (Téléchargements par défaut, modifiable dans les <a href="#parametres">paramètres</a>).</p>
+    <p>Le fichier porte un nom parlant : le nom de la pièce, puis l'imprimante, la buse et le plateau, par exemple <em>Benchy neoslice X1 Carbon 0.4 Textured PEI.3mf</em>.</p>
+    <figure class="cote"><img src="/assets/img/guide/export-resultat.webp" alt="La fenêtre de résultat après un export" width="638" height="662" loading="lazy"><figcaption>La fenêtre de résultat d'un export.</figcaption></figure>
+    <p>Après l'export, une fenêtre de résultat s'ouvre, sans bloquer neoSlice :</p>
+    <ul>
+      <li><strong>Ouvrir dans</strong> votre slicer charge directement le fichier.</li>
+      <li><strong>Télécharger la fiche PDF des réglages</strong> crée un récapitulatif complet, onglet par onglet, à garder près de l'imprimante.</li>
+      <li>Selon le logiciel de découpe, un encadré <strong>Action requise</strong> rappelle ce qui reste à faire de votre côté. Avec Bambu Studio par exemple, les réglages propres au filament (températures, ventilation, débit) sont à vérifier dans le slicer : la fiche PDF les détaille.</li>
+      <li>En Pro, la partie <strong>Couleurs et stock</strong> sert à <a href="#multicouleur">décompter le filament</a> de vos bobines.</li>
+    </ul>
+    <p>Chaque nouvel export s'ajoute dans la même fenêtre, dans un nouvel onglet portant le nom de la pièce et de l'imprimante.</p>
+  </section>
+
+  <section id="serie">
+    <h2><span class="num">11</span>Série et toutes mes machines</h2>
+    <h3>Imprimer plusieurs exemplaires</h3>
+    <p>Le réglage <strong>Série</strong>, à gauche du bouton d'export, choisit le nombre d'exemplaires identiques. Cliquez sur <strong>OK</strong> pour les voir posés sur le plateau avant d'exporter. Si tout ne tient pas sur un plateau, la série continue sur les plateaux suivants.</p>
+    <figure class="large"><img src="/assets/img/guide/serie.webp" alt="Six exemplaires de la pièce rangés sur le plateau" width="920" height="580" loading="lazy"><figcaption>Aperçu d'une série de six exemplaires.</figcaption></figure>
+    <p>La série ne s'applique pas à un projet 3MF structuré (plusieurs objets, couleurs ou modificateurs) : neoSlice le garde tel quel et vous le dit.</p>
+    <h3>Exporter pour toutes mes machines</h3>
+    <p>Dès que vous avez épinglé au moins deux machines avec l'étoile, le bouton <strong>Toutes mes machines</strong> apparaît à côté de l'export. Il crée en un clic un fichier 3MF par machine, chacun avec sa buse, son plateau et son logiciel de découpe, à partir des mêmes choix. Pour une série de plusieurs objets ou un projet à plusieurs plateaux, exportez machine par machine.</p>
+  </section>
+
+  <section id="plusieurs-pieces">
+    <h2><span class="num">12</span>Projets à plusieurs pièces</h2>
+    <p>Un projet 3MF peut contenir plusieurs pièces, parfois réparties sur plusieurs plateaux : neoSlice les affiche comme dans votre slicer.</p>
+    <div class="duo">
+      <figure><img src="/assets/img/guide/plusieurs-pieces.webp" alt="Un projet de trois plateaux chargé dans neoSlice" width="920" height="647" loading="lazy"><figcaption>Un projet 3MF sur trois plateaux.</figcaption></figure>
+      <figure><img src="/assets/img/guide/carte-fragilite.webp" alt="La carte de fragilité colore chaque pièce selon sa solidité" width="920" height="647" loading="lazy"><figcaption>La carte de fragilité, pièce par pièce.</figcaption></figure>
+    </div>
+    <ul>
+      <li><strong>Régler une pièce à part</strong> : cliquez sur une pièce dans la vue 3D pour l'isoler, puis choisissez ses propres réglages dans l'Instruction Mission. Revenez ensuite à la vue d'ensemble. À l'export, chaque pièce garde ses réglages (dans un seul fichier pour Bambu Studio et OrcaSlicer, un fichier par pièce pour les autres slicers).</li>
+      <li><strong>Voir les pièces fragiles</strong> : cochez <strong>Fragilité</strong> dans la vue 3D. Les pièces solides restent vertes, les fragiles passent au jaune ou au rouge.</li>
+      <li><strong>Renfort automatique</strong> : les pièces jugées fragiles reçoivent d'office plus de parois et un remplissage plus dense. Vous pouvez le désactiver dans les paramètres.</li>
+      <li><strong>Ranger sur moins de plateaux</strong> : un projet prévu pour une machine plus petite peut souvent tenir sur moins de plateaux avec la vôtre. Le bouton <strong>Ranger sur N plateaux</strong> apparaît alors en bas de l'écran.</li>
+    </ul>
+  </section>
+
+  <section id="orientation">
+    <h2><span class="num">13</span>L'assistant d'orientation <span class="badge-pro">Pro</span></h2>
+    <p>La façon dont une pièce est posée sur le plateau change tout : la quantité de supports, la stabilité et la solidité finale. L'assistant d'orientation vous aide à choisir.</p>
+    <figure class="large"><img src="/assets/img/guide/orientation.webp" alt="L'assistant d'orientation propose plusieurs poses notées" width="1200" height="631" loading="lazy"><figcaption>L'assistant d'orientation et ses propositions.</figcaption></figure>
+    <ol>
+      <li>Dans le panneau d'analyse, cliquez sur <strong>Assistant d'orientation</strong>. Il s'ouvre dans la colonne de droite.</li>
+      <li>Facultatif : cliquez sur <strong>Marquer les zones de contrainte</strong>, puis sur la pièce, là où elle subira un effort (pliure, accroche, vis). Le curseur <strong>Taille de zone</strong> règle la surface marquée, <strong>Effacer</strong> recommence. Sans zone marquée, vous pouvez indiquer l'<strong>effort principal</strong> dans le menu.</li>
+      <li>Cliquez sur <strong>Proposer des orientations</strong>. Chaque proposition est notée sur les surplombs et la stabilité, et la meilleure porte la mention <strong>Recommandée</strong>.</li>
+      <li>Survolez une proposition pour la voir sur la pièce, puis cliquez sur <strong>Appliquer</strong>.</li>
+    </ol>
+    <p>Le bouton <strong>Poser sur une face</strong> permet aussi de cliquer directement la face de la pièce qui doit reposer sur le plateau. L'orientation choisie est conservée à l'export, même pour un fichier 3MF.</p>
+  </section>
+
+  <section id="neogen">
+    <h2><span class="num">14</span>neoGen, le générateur d'objets <span class="badge-pro">Pro</span></h2>
+    <p>Pas de fichier 3D ? neoGen crée la pièce pour vous, à vos dimensions : porte-clés, cadres photo, QR codes en relief, cartes de visite, boîtes, clips de câble, joints, vis et écrous, objets pour la restauration, le mariage ou la boutique, tests de calibration, et bien d'autres.</p>
+    <p>neoGen fonctionne entièrement sur votre ordinateur. La première fois, installez-le depuis la fenêtre <a href="#parametres">Modules</a> des paramètres (téléchargement de plusieurs Go, une seule fois).</p>
+    <figure class="large"><img src="/assets/img/guide/neogen-porte-cle.webp" alt="neoGen ouvert sur un porte-clé, avec ses réglages à droite et l'aperçu au centre" width="1200" height="864" loading="lazy"><figcaption>neoGen : les réglages à droite, l'aperçu en direct au centre.</figcaption></figure>
+    <h3>Trouver un objet</h3>
+    <p>Cliquez sur <strong>neoGen</strong> en haut de l'écran : il s'ouvre dans la colonne de droite, la vue 3D reste visible. Deux onglets :</p>
+    <ul>
+      <li><strong>Bibliothèque</strong> : choisissez une catégorie, puis un objet.</li>
+      <li><strong>Rechercher</strong> : décrivez ce que vous cherchez avec vos mots (« un aimant pour le frigo », « un support de téléphone ») et cliquez sur l'objet qui convient. Il s'ouvre avec ses réglages déjà remplis.</li>
+    </ul>
+    <figure class="large"><img src="/assets/img/guide/neogen-qrcode.webp" alt="Un QR code en relief généré par neoGen" width="1200" height="864" loading="lazy"><figcaption>Un QR code en relief, prêt à imprimer.</figcaption></figure>
+    <figure class="cote"><img src="/assets/img/guide/neogen-recherche.webp" alt="L'onglet Rechercher de neoGen avec les résultats pour porte-clé" width="406" height="906" loading="lazy"><figcaption>La recherche.</figcaption></figure>
+    <h3>Régler et créer</h3>
+    <ol>
+      <li>Réglez les dimensions, le texte, la police, les couleurs. L'aperçu se met à jour au fur et à mesure.</li>
+      <li>Cliquez sur <strong>Générer</strong> : la pièce arrive dans la vue 3D, comme un fichier importé.</li>
+      <li>Générez la configuration et exportez comme d'habitude. Un objet en deux couleurs (objet et texte) devient deux emplacements de filament dans votre slicer.</li>
+      <li>Pour garder la pièce, <strong>Enregistrer en STL</strong> l'enregistre dans votre dossier d'export. Un objet en plusieurs parties (boîte et couvercle) donne un fichier par partie. Si vous changez un réglage, générez à nouveau avant d'enregistrer.</li>
+    </ol>
+    <p>neoGen vérifie la taille de votre plateau : il refuse une pièce plus grande que votre imprimante et vous invite à réduire ses dimensions. Il propose aussi des créations à partir d'une image : logo SVG en porte-clé, photo multicouleur façon HueForge, lithophanie avec sa boîte lumineuse. Un objet vous manque ? Le lien <strong>Proposez-le</strong> en bas du panneau me l'envoie.</p>
+  </section>
+
+  <section id="neoforge">
+    <h2><span class="num">15</span>neoForge, le modeleur 3D <span class="badge-pro">Pro</span></h2>
+    <figure class="large"><img src="/assets/img/neoforge.jpg" alt="La fenêtre de neoForge, le modeleur 3D" width="1672" height="941" loading="lazy"><figcaption>neoForge, dans son propre programme.</figcaption></figure>
+    <p>Quand la pièce n'existe nulle part et qu'aucun objet de neoGen ne convient, neoForge vous permet de la dessiner, sans connaître la CAO. Vous posez des formes de base, vous les étirez à la souris, vous les assemblez, vous les creusez ou les percez, vous arrondissez les arêtes et vous mesurez.</p>
+    <ol>
+      <li>Installez neoForge une fois depuis la fenêtre <strong>Modules</strong> des paramètres.</li>
+      <li>Cliquez sur <strong>neoForge</strong> en haut de l'écran : il s'ouvre dans sa propre fenêtre, avec le plateau de votre imprimante.</li>
+      <li>Dessinez votre pièce, puis envoyez-la dans neoSlice : elle arrive directement dans la vue 3D, sans export ni import.</li>
+    </ol>
+  </section>
+
+  <section id="oen">
+    <h2><span class="num">16</span>Oen, l'assistant IA local <span class="badge-pro">Pro</span></h2>
+    <figure class="cote"><img src="/assets/img/guide/oen.webp" alt="La fenêtre de discussion d'Oen" width="430" height="560" loading="lazy"><figcaption>La fenêtre d'Oen.</figcaption></figure>
+    <p>Oen est un assistant spécialiste de l'impression 3D qui tourne entièrement sur votre ordinateur, hors ligne : vos questions ne partent nulle part.</p>
+    <ul>
+      <li><strong>Installer</strong> : depuis la fenêtre Modules des paramètres, téléchargement unique d'environ 8 Go (moteur, modèle et base de connaissances).</li>
+      <li><strong>Ouvrir</strong> : cliquez sur la sphère animée en bas à gauche de la vue 3D, et écrivez votre question en bas de la fenêtre.</li>
+    </ul>
+    <p>Oen vous aide sur les réglages et le choix des matières, le dépannage et l'entretien de votre machine, toutes marques, et sur votre atelier : il peut consulter votre Espace Pro (stock de bobines, devis, commandes) pour vous répondre. Il connaît votre imprimante, vos réglages et l'analyse de la pièce en cours. Le mode <strong>Réflexion</strong> le fait raisonner plus longtemps avant de répondre, pour les questions difficiles.</p>
+    <p class="note">Avec une carte graphique NVIDIA, Oen répond en quelques secondes. Sur le processeur seul, il fonctionne mais plus lentement : fermez les autres logiciels gourmands pendant son utilisation.</p>
+  </section>
+
+  <section id="diagnostic">
+    <h2><span class="num">17</span>Le diagnostic IA <span class="badge-pro">Pro</span></h2>
+    <figure class="cote"><img src="/assets/img/guide/diagnostic.webp" alt="La fenêtre du diagnostic IA" width="460" height="360" loading="lazy"><figcaption>Le diagnostic IA.</figcaption></figure>
+    <p>Une impression ratée ? Cliquez sur <strong>Diagnostic IA</strong> en haut de l'écran.</p>
+    <ul>
+      <li><strong>Analyser une photo</strong> : glissez une photo de la pièce ratée (JPG, PNG, WEBP ou BMP), puis cliquez sur <strong>Analyser la photo</strong>. Cadrez la zone du défaut, avec une bonne lumière et un fond neutre.</li>
+      <li><strong>Je connais le problème</strong> : choisissez le défaut dans la liste, sans photo.</li>
+    </ul>
+    <p>neoSlice identifie le défaut (fils, déformation, sous-extrusion, décollement, pied d'éléphant…) et propose des corrections concrètes, que vous appliquez à vos réglages en un clic.</p>
+    <p>Si vous l'acceptez, les photos dont vous confirmez le diagnostic sont partagées anonymement pour améliorer la détection. C'est facultatif et désactivable à tout moment dans les paramètres.</p>
+  </section>
+
+  <section id="multicouleur">
+    <h2><span class="num">18</span>Couleurs et stock à l'export <span class="badge-pro">Pro</span></h2>
+    <p>Dans la fenêtre de résultat d'un export, la partie <strong>Couleurs et stock</strong> relie votre impression à vos bobines de l'Espace Pro :</p>
+    <ol>
+      <li>Pour chaque couleur (ou emplacement de filament), neoSlice indique le poids estimé. Pour un résultat exact, tranchez d'abord la pièce dans votre slicer et reportez le poids de chaque couleur.</li>
+      <li>Choisissez la bobine utilisée pour chaque couleur dans le menu. <strong>Ajouter une couleur</strong> ajoute un emplacement.</li>
+      <li>Cochez <strong>Ajouter une marge de purge (AMS)</strong> pour compter le filament perdu à chaque changement de couleur.</li>
+      <li>Cliquez sur <strong>Valider le décompte</strong> : le stock de vos bobines est mis à jour.</li>
+    </ol>
+    <p>Pour une pièce multicolore, neoSlice colore aussi l'aperçu 3D avec vos couleurs.</p>
+  </section>
+
+  <section id="espace-pro">
+    <h2><span class="num">19</span>L'Espace Pro <span class="badge-pro">Pro</span></h2>
+    <p>Le bouton <strong>Espace Pro</strong> ouvre la gestion complète de votre atelier, du stock de filament à la facture. Les onglets sont reliés entre eux : un devis devient une commande, la commande décompte le stock, puis devient une facture.</p>
+    <figure class="large"><img src="/assets/img/guide/pro-tableau-de-bord.webp" alt="Le tableau de bord de l'Espace Pro" width="1200" height="780" loading="lazy"><figcaption>Le tableau de bord (données d'exemple).</figcaption></figure>
+    <dl class="groupes">
+      <dt>Tableau de bord</dt><dd>Chiffre d'affaires, montants encaissés et en attente, rentabilité de l'atelier, commandes en cours, factures en retard, stock de filament et graphique des six derniers mois. Le bouton <strong>Exporter la compta</strong> crée un fichier CSV pour votre comptable.</dd>
+      <dt>Bobines</dt><dd>Votre stock de filament, bobine par bobine (jusqu'à quatre couleurs par bobine), avec le poids restant, le coût au kilo, les séchages et un seuil d'alerte. Les bobines presque vides alimentent une liste de courses. Vous pouvez y noter les réglages qui marchent pour chaque bobine (calibration), repris dans la fiche PDF.</dd>
+      <dt>Achats</dt><dd>Vos investissements (machines, outillage) et consommables. Un achat de filament crée les bobines correspondantes.</dd>
+      <dt>Devis</dt><dd>Le calculateur de prix : poids et temps d'impression (repris de la pièce en cours, ou exacts en important le fichier tranché), électricité, usure de la machine, main d'œuvre, taux d'échec et marge. Indiquez le canal de vente : si la vente passe par un apporteur ou une plateforme, neoSlice rehausse le prix pour préserver votre marge. Le devis PDF porte votre logo, les conditions de règlement et un cadre pour signer ; vos coûts n'y figurent jamais.</dd>
+      <dt>Commandes</dt><dd>La file de production, de « à faire » à « payée ». Le filament est décompté des bobines au passage en impression.</dd>
+      <dt>Journal</dt><dd>L'historique de vos impressions réussies et ratées, avec le taux d'échec réel par machine et par filament, applicable au devis en un clic.</dd>
+      <dt>Bibliothèque</dt><dd>Chaque export est mémorisé avec ses réglages exacts et une vignette. <strong>Réimprimer à l'identique</strong> recharge tout, même des mois plus tard.</dd>
+      <dt>Facturation</dt><dd>Votre fiche entreprise (avec logo), puis des factures conformes dans 13 pays, dans la langue du client (français, anglais, allemand, néerlandais, italien, espagnol), avec la TVA et la devise du pays. Les factures en retard sont signalées, et une lettre de relance en PDF se prépare en un clic.</dd>
+      <dt>Clients</dt><dd>Vos fiches clients, avec l'historique payé et dû. Import depuis un fichier CSV, doublons évités.</dd>
+      <dt>Apporteurs</dt><dd>Les personnes ou plateformes qui vous apportent des ventes contre commission, avec le suivi des commissions prévues et versées.</dd>
+      <dt>Articles</dt><dd>Votre catalogue de produits, avec prix, poids et temps, pour créer une commande en un clic.</dd>
+    </dl>
+    <figure class="large"><img src="/assets/img/guide/pro-bobines.webp" alt="L'onglet Bobines de l'Espace Pro" width="1200" height="780" loading="lazy"><figcaption>Les bobines.</figcaption></figure>
+    <figure class="large"><img src="/assets/img/guide/pro-devis.webp" alt="Le calculateur de devis" width="1200" height="780" loading="lazy"><figcaption>Le calculateur de devis.</figcaption></figure>
+    <figure class="large"><img src="/assets/img/guide/pro-commandes.webp" alt="La file des commandes" width="1200" height="780" loading="lazy"><figcaption>Les commandes.</figcaption></figure>
+    <figure class="large"><img src="/assets/img/guide/pro-journal.webp" alt="Le journal des impressions" width="1200" height="780" loading="lazy"><figcaption>Le journal des impressions.</figcaption></figure>
+    <figure class="large"><img src="/assets/img/guide/pro-facturation.webp" alt="La fiche entreprise et les factures dans l'onglet Facturation" width="1200" height="780" loading="lazy"><figcaption>La facturation : votre fiche entreprise, puis vos factures.</figcaption></figure>
+    <figure class="large"><img src="/assets/img/guide/pro-bibliotheque.webp" alt="La bibliothèque des pièces déjà exportées" width="1200" height="780" loading="lazy"><figcaption>La bibliothèque : chaque pièce exportée, prête à être réimprimée.</figcaption></figure>
+    <h3>Sauvegarder vos données</h3>
+    <p>En bas à gauche de l'Espace Pro : <strong>Configurer la sauvegarde</strong> programme une sauvegarde automatique dans le dossier de votre choix, <strong>Exporter mes données</strong> crée une archive complète, <strong>Importer des données</strong> la restaure, par exemple sur un nouvel ordinateur.</p>
+  </section>
+
+  <section id="parametres">
+    <h2><span class="num">20</span>Les paramètres</h2>
+    <figure class="cote"><img src="/assets/img/guide/reglages.webp" alt="La fenêtre des paramètres de neoSlice" width="400" height="1064" loading="lazy"><figcaption>Les paramètres.</figcaption></figure>
+    <p>La roue crantée, tout en haut à droite, ouvre les paramètres.</p>
+    <dl class="groupes">
+      <dt>Apparence</dt><dd>Thème sombre ou clair, mode daltonien (couleurs des surplombs et de la fragilité lisibles par tous), animation de la barre du haut, et langue : français, anglais, espagnol, allemand ou italien.</dd>
+      <dt>Impression 3D</dt><dd>L'imprimante proposée au démarrage, et le renfort automatique des pièces fragiles.</dd>
+      <dt>Export</dt><dd>Où enregistrer vos fichiers : Téléchargements, un dossier précis, ou le dossier du fichier d'origine, juste à côté de votre STL.</dd>
+      <dt>Performance</dt><dd>Le niveau d'analyse. En mode Auto (conseillé), neoSlice décide pièce par pièce selon la puissance de votre ordinateur. <strong>Tester ma configuration</strong> vous dit si votre ordinateur convient à Oen et à neoGen.</dd>
+      <dt>Mises à jour</dt><dd><strong>Vérifier maintenant</strong> cherche une nouvelle version.</dd>
+      <dt>Diagnostic IA</dt><dd>Active ou désactive le partage anonyme des photos confirmées.</dd>
+      <dt>Modules</dt><dd><strong>Gérer les modules</strong> ouvre la fenêtre où installer, mettre à jour ou désinstaller Oen, neoGen et neoForge.</dd>
+      <dt>neoSlice Pro</dt><dd>L'état de votre licence, et <strong>Désactiver cet appareil</strong> pour libérer une place avant de changer d'ordinateur.</dd>
+    </dl>
+    <figure class="cote"><img src="/assets/img/guide/modules.webp" alt="La fenêtre Modules avec Oen, neoGen et neoForge" width="560" height="423" loading="lazy"><figcaption>La fenêtre Modules.</figcaption></figure>
+    <p>Dans la fenêtre <strong>Modules</strong>, chaque module s'installe et se désinstalle indépendamment, et vous pouvez continuer à utiliser neoSlice pendant un téléchargement. <strong>Mettre à jour la base</strong> récupère les nouveaux objets de neoGen et les nouvelles connaissances d'Oen, sans réinstaller.</p>
+  </section>
+
+  <section id="pro">
+    <h2><span class="num">21</span>Activer neoSlice Pro</h2>
+    <figure class="cote"><img src="/assets/img/guide/activation-pro.webp" alt="La fenêtre d'activation de neoSlice Pro" width="460" height="418" loading="lazy"><figcaption>La fenêtre d'activation.</figcaption></figure>
+    <p>neoSlice Pro coûte 79,99 € hors taxes, en paiement unique, à vie, sans abonnement. La TVA de votre pays s'ajoute au moment du paiement. Une licence s'utilise sur 3 appareils.</p>
+    <ol>
+      <li>Cliquez sur <strong>neoSlice Pro</strong> en haut de l'écran, puis sur <strong>Débloquer neoSlice Pro</strong> pour acheter. Vous recevez votre clé de licence par e-mail.</li>
+      <li>Collez la clé dans le champ <strong>Déjà acheté ?</strong> et cliquez sur <strong>Activer</strong>.</li>
+      <li>Les boutons Pro apparaissent aussitôt, et un court tutoriel vous les présente.</li>
+    </ol>
+    <p>Pour passer sur un nouvel ordinateur, utilisez <strong>Désactiver cet appareil</strong> dans les paramètres de l'ancien, puis activez votre clé sur le nouveau. Plus de détails sur la page <a href="/neoslice-pro/">neoSlice Pro</a>.</p>
+  </section>
+
+  <section id="problemes">
+    <h2><span class="num">22</span>Problèmes fréquents</h2>
+    <div class="faq">
+      <details>
+        <summary>La vue 3D est noire ou indisponible</summary>
+        <div><p>La carte graphique ne gère pas l'affichage 3D. Mettez à jour son pilote, ou cliquez sur <strong>Activer le mode compatibilité</strong> affiché dans la vue. Le reste de neoSlice fonctionne normalement.</p></div>
+      </details>
+      <details>
+        <summary>Mon Mac refuse d'ouvrir neoSlice</summary>
+        <div><p>Suivez la marche à suivre de la partie <a href="#installer">Installer neoSlice</a> : une ligne à coller dans le Terminal, une seule fois. neoSlice ne fonctionne pas sur les Mac M1 ni sur les Mac à processeur Intel.</p></div>
+      </details>
+      <details>
+        <summary>neoSlice refuse mon fichier 3MF</summary>
+        <div><p>C'est probablement un fichier déjà tranché (.gcode.3mf). Dans votre slicer, exportez le modèle (ou enregistrez le projet) au lieu du fichier tranché, puis importez-le dans neoSlice.</p></div>
+      </details>
+      <details>
+        <summary>Mon imprimante n'est pas dans la liste</summary>
+        <div><p>Changez de logiciel de découpe en haut de la colonne : chaque slicer connaît ses propres machines. Si elle n'apparaît toujours pas, écrivez-moi : j'ajoute régulièrement de nouvelles imprimantes.</p></div>
+      </details>
+      <details>
+        <summary>neoGen refuse de générer ma pièce</summary>
+        <div><p>La pièce est sans doute plus grande que le plateau de l'imprimante choisie. Réduisez ses dimensions, ou choisissez une imprimante plus grande à l'étape 1.</p></div>
+      </details>
+      <details>
+        <summary>Oen répond lentement</summary>
+        <div><p>Sans carte graphique NVIDIA, Oen tourne sur le processeur. Fermez les logiciels gourmands pendant son utilisation. Le bouton <strong>Tester ma configuration</strong> des paramètres vous dit ce que votre ordinateur permet.</p></div>
+      </details>
+      <details>
+        <summary>Où sont mes fichiers exportés ?</summary>
+        <div><p>Dans votre dossier Téléchargements, sauf si vous avez choisi un autre dossier dans les paramètres, section Export.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="aide">
+    <h2><span class="num">23</span>Besoin d'aide ?</h2>
+    <p>Une question, un bug, une idée ? Écrivez-moi à <a href="mailto:support@neoslice-ai.com">support@neoslice-ai.com</a> ou passez par le <a href="/retour/">formulaire de retour</a>, aussi accessible depuis l'enveloppe en haut à droite de neoSlice. Je lis chaque message personnellement.</p>
+    <p>Vous pouvez aussi échanger avec d'autres utilisateurs dans le <a href="https://www.facebook.com/groups/bambulabpourlesnuls/" target="_blank" rel="noopener">groupe Facebook Bambu Lab pour les nuls</a>, et consulter la <a href="/faq/">FAQ</a>.</p>
+  </section>
+
+  </div>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div><a class="brand" href="/">neoSlice</a><p class="tag">L'impression 3D, réglée pour vous.</p></div>
+    <div class="social">
+      <a href="https://www.instagram.com/manu_studio_ch/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.linkedin.com/in/emmanuel-percheron/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM20.44 13.2c0-3.1-1.65-4.98-4.3-4.98-1.6 0-2.62.86-3.06 1.66V8.5H9.7V20h3.38v-6.08c0-1.6.6-2.7 2.02-2.7 1.38 0 1.96 1.04 1.96 2.7V20h3.38v-6.8z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=100085604569939" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+      <a href="https://www.tiktok.com/@manu_studio_ch" target="_blank" rel="noopener" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+      <a href="https://www.facebook.com/groups/bambulabpourlesnuls/" target="_blank" rel="noopener" aria-label="Groupe Facebook Bambu Lab pour les nuls" title="Groupe Facebook Bambu Lab pour les nuls"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16 14.2c2.3-.2 4 1.3 4.6 4.3"/></svg></a>
+    </div>
+    <nav aria-label="Informations légales"><a href="/partenariats/">Partenariats</a><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a><a href="/conditions-generales/">Conditions générales d&#x27;utilisation</a></nav>
+    <p class="copy">© 2026 Emmanuel Percheron. Tous droits réservés. Conçu par <a href="https://qyntiv.com/">Qyntiv</a>, studio de logiciels suisse.</p>
+  </div>
+</footer>
+</body>
+</html>

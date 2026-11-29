@@ -40,6 +40,10 @@ class Structure(HTMLParser):
             if tag not in self.VIDES:
                 self.ignore += 1
             return
+        # Les captures du guide existent en deux versions (interface française,
+        # interface anglaise) : guide/en/x.webp équivaut à guide/x.webp.
+        if "src" in a:
+            a["src"] = a["src"].replace("/img/guide/en/", "/img/guide/")
         self.suite.append((tag, tuple((k, a[k]) for k in ATTRS if k in a)))
 
     def handle_endtag(self, tag):
