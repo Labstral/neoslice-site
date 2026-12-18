@@ -44,6 +44,8 @@ class Structure(HTMLParser):
         # interface anglaise) : guide/en/x.webp équivaut à guide/x.webp.
         if "src" in a:
             a["src"] = a["src"].replace("/img/guide/en/", "/img/guide/")
+            # Badge officiel Microsoft Store : une image par langue.
+            a["src"] = a["src"].replace("microsoft-store-en.svg", "microsoft-store-fr.svg")
         self.suite.append((tag, tuple((k, a[k]) for k in ATTRS if k in a)))
 
     def handle_endtag(self, tag):

@@ -259,6 +259,18 @@
   #nsxaide-os-win:checked ~ .nsxaide-panelbox[data-panel="win"],
   #nsxaide-os-mac:checked ~ .nsxaide-panelbox[data-panel="mac"]{display:block; animation:nsxaideUp .4s cubic-bezier(.2,.7,.2,1) both;}
 
+  /* Encart Microsoft Store en tête de l'aide Windows */
+  .nsxaide a.nsxaide-store, .nsxaide-store{
+    display:flex; gap:18px; align-items:center; text-align:left; text-decoration:none;
+    max-width:720px; margin:0 auto 18px; padding:18px 22px;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    color:var(--muted); font-size:15px; font-weight:400; line-height:1.5; transition:border-color .18s ease;
+  }
+  .nsxaide-store img{flex:0 0 auto; height:44px; width:auto; display:block;}
+  .nsxaide-store b{color:var(--ink); font-weight:600;}
+  .nsxaide a.nsxaide-store:hover{border-color:#d8d2ca; color:var(--muted);}
+  @media (max-width:560px){ .nsxaide a.nsxaide-store{flex-direction:column; align-items:flex-start;} }
+
   /* Accordeon */
   .nsxaide-acc{display:flex; flex-direction:column; gap:14px; max-width:720px; margin:0 auto;}
   .nsxaide-item{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--bg);}

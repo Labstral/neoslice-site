@@ -147,6 +147,15 @@ main{max-width:var(--maxw); margin:0 auto; padding:clamp(24px,4vw,48px) var(--gu
   background:none !important; color:var(--accent-ink) !important; padding:13px 4px; font-size:15px;}
 .dl-win .nsx-btn[data-os="mac"]:hover, .dl-mac .nsx-btn[data-os="win"]:hover{text-decoration:underline; transform:none;}
 
+/* Badge officiel Microsoft Store sous les boutons de téléchargement.
+   Caché sur Mac (site.js pose dl-mac sur <html>). */
+.nsx .nsx-store, .nsx-store{display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 14px;
+  margin-top:20px; font-size:14px; color:var(--muted); text-decoration:none;}
+.nsx .nsx-store img, .nsx-store img{height:44px; width:auto; display:block; transition:transform .15s ease;}
+.nsx-store:hover img{transform:translateY(-1px);}
+.nsx-store:hover span{text-decoration:underline;}
+.dl-mac .nsx-store, .dl-mac .nsx .nsx-store{display:none;}
+
 /* Formulaire de retour */
 .form-wrap{margin-top:12px;}
 .form-wrap iframe{width:100%; border:0; min-height:600px; display:block;}
