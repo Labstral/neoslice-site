@@ -48,9 +48,6 @@
     var os = mobile ? "" : /Win/i.test(plat) ? "win" : /Mac/i.test(plat) ? "mac" : "";
     if (os) {
       root.classList.add("dl-" + os);
-      // L'aide à l'installation s'ouvre directement sur le bon système.
-      var onglet = document.getElementById("nsxaide-os-" + os);
-      if (onglet) onglet.checked = true;
     }
   } catch (e) {}
 

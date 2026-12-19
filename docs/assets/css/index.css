@@ -256,6 +256,7 @@
   #nsxaide-os-win:focus-visible ~ .nsxaide-tabs .nsxaide-tab[for="nsxaide-os-win"],
   #nsxaide-os-mac:focus-visible ~ .nsxaide-tabs .nsxaide-tab[for="nsxaide-os-mac"]{outline:2px solid var(--accent); outline-offset:3px;}
   .nsxaide-panelbox{display:none;}
+  .nsxaide-panelbox.nsxaide-seul{display:block;}
   #nsxaide-os-win:checked ~ .nsxaide-panelbox[data-panel="win"],
   #nsxaide-os-mac:checked ~ .nsxaide-panelbox[data-panel="mac"]{display:block; animation:nsxaideUp .4s cubic-bezier(.2,.7,.2,1) both;}
 
